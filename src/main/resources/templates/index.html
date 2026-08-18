@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Swimetrics - Login</title>
+
+    <link rel="stylesheet" th:href="@{/navbar.css}">
+    <link rel="stylesheet" th:href="@{/loginstyle.css}">
+</head>
+
+<body>
+
+<header class="site-nav">
+    <div class="site-nav__inner">
+        <a class="site-brand" href="/login">
+            <span class="site-brand__mark">S</span>
+            <span class="site-brand__text">
+                <strong>SWIMETRICS</strong>
+                <span>Swimming Performance</span>
+            </span>
+        </a>
+
+        <nav class="site-nav__links" aria-label="Primary">
+            <a href="/login" class="site-nav__link active">Login</a>
+            <a href="/Swimmers" class="site-nav__link">Dashboard</a>
+            <a href="/form" class="site-nav__link">Add Swimmer</a>
+        </nav>
+    </div>
+</header>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="logo">
+            <h1>SWIMETRICS</h1>
+            <p>Swimming Performance</p>
+        </div>
+
+        <div class="login-header">
+            <h2>Welcome Back</h2>
+            <p>Enter your password to access Swimetrics</p>
+        </div>
+
+        <form action="/login" method="post">
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <p class="error" th:if="${error}">
+            Incorrect password
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

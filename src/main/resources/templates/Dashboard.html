@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Swimetrics - Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/navbar.css}">
+    <link rel="stylesheet" th:href="@{/styledashboard.css}">
+</head>
+
+<body>
+
+<header class="site-nav">
+    <div class="site-nav__inner">
+        <a class="site-brand" href="/Swimmers">
+            <span class="site-brand__mark">S</span>
+            <span class="site-brand__text">
+                <strong>SWIMETRICS</strong>
+                <span>Swimming Performance</span>
+            </span>
+        </a>
+
+        <nav class="site-nav__links" aria-label="Primary">
+            <a href="/Swimmers" class="site-nav__link active">Dashboard</a>
+            <a href="/form" class="site-nav__link">Add Swimmer</a>
+            <a href="/login" class="site-nav__link">Login</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+
+    <div class="main-content">
+
+        <!-- Top -->
+        <div class="top-bar">
+
+            <div>
+                <h2>Swimmers Dashboard</h2>
+                <p>Manage and view your swimmers</p>
+            </div>
+
+            <a href="/form" class="add-button">
+                + Add Swimmer
+            </a>
+
+        </div>
+
+
+        <!-- Statistics -->
+        <div class="stats-container">
+
+            <div class="stat-card">
+
+                <div class="stat-info">
+                    <p>Total Swimmers</p>
+
+                    <h3 th:text="${#lists.size(swimmers)}">
+                        0
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Swimmers Table -->
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <div>
+                    <h3>All Swimmers</h3>
+                    <p>Registered swimmers in Swimetrics</p>
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Team</th>
+                        <th>Specialization</th>
+                        <th>Type</th>
+                        <th>Email</th>
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr th:each="swimmer : ${swimmers}">
+
+                        <td>
+
+                            <div class="swimmer-name">
+
+                                <div class="avatar"
+                                     th:text="${swimmer.firstname.substring(0,1)}">
+                                    A
+                                </div>
+
+                                <div>
+
+                                    <a th:href="@{/profile/{id}(id=${swimmer.id})}"
+                                       class="swimmer-link"
+                                       th:text="${swimmer.firstname + ' ' + swimmer.lastname}">
+                                        Ahmed Ali
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td th:text="${swimmer.age}">
+                            20
+                        </td>
+
+
+                        <td th:text="${swimmer.team}">
+                            AAST
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge"
+                                  th:text="${swimmer.specialization}">
+                                BiFin
+                            </span>
+
+                        </td>
+
+
+                        <td th:text="${swimmer.type}">
+                            Competitive
+                        </td>
+
+
+                        <td th:text="${swimmer.email}">
+                            swimmer@email.com
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Empty table -->
+                    <tr th:if="${#lists.isEmpty(swimmers)}">
+
+                        <td colspan="6" class="empty">
+
+                            <h3>No swimmers yet</h3>
+
+                            <p>
+                                Add your first swimmer to start using Swimetrics.
+                            </p>
+
+                            <a href="/form" class="empty-button">
+                                Add Swimmer
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>
