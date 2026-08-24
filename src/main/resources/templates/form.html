@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Swimetrics - Add Swimmer</title>
+    <title>Swimetrics - Swimmer Form</title>
 
     <link rel="stylesheet" th:href="@{/navbar.css}">
     <link rel="stylesheet" th:href="@{/styleform.css}">
@@ -14,68 +14,153 @@
 <body>
 
 <header class="site-nav">
+
     <div class="site-nav__inner">
+
         <a class="site-brand" href="/Swimmers">
-            <span class="site-brand__mark">S</span>
-            <span class="site-brand__text">
-                <strong>SWIMETRICS</strong>
-                <span>Swimming Performance</span>
+
+            <span class="site-brand__mark">
+                S
             </span>
+
+            <span class="site-brand__text">
+
+                <strong>
+                    SWIMETRICS
+                </strong>
+
+                <span>
+                    Swimming Performance
+                </span>
+
+            </span>
+
         </a>
 
+
         <nav class="site-nav__links" aria-label="Primary">
-            <a href="/Swimmers" class="site-nav__link">Dashboard</a>
-            <a href="/form" class="site-nav__link active">Add Swimmer</a>
-            <a href="/login" class="site-nav__link">Login</a>
+
+            <a href="/Swimmers"
+               class="site-nav__link">
+
+                Dashboard
+
+            </a>
+
+            <a href="/form"
+               class="site-nav__link active">
+
+                Add Swimmer
+
+            </a>
+
+            <a href="/login"
+               class="site-nav__link">
+
+                Login
+
+            </a>
+
         </nav>
+
     </div>
+
 </header>
+
 
 <div class="page">
 
     <div class="form-card">
 
+
+        <!-- HEADER -->
+
         <div class="header">
-            <h1>SWIMETRICS</h1>
-            <p>Swimmer Registration</p>
+
+            <h1>
+                SWIMETRICS
+            </h1>
+
+            <p>
+                <span th:if="${swimmer.id == 0}">
+                    Swimmer Registration
+                </span>
+
+                <span th:if="${swimmer.id != 0}">
+                    Update Swimmer
+                </span>
+            </p>
+
         </div>
+
+
+        <!-- FORM -->
 
         <form th:action="@{/process}"
               th:object="${swimmer}"
               method="POST">
 
+
+            <!-- IMPORTANT:
+                 Keep the existing ID when updating.
+            -->
+
+            <input type="hidden"
+                   th:field="*{id}">
+
+
+            <!-- PERSONAL INFORMATION -->
+
             <div class="section-title">
                 Personal Information
             </div>
 
+
             <div class="form-row">
 
+
                 <div class="form-group">
-                    <label for="firstname">First Name</label>
+
+                    <label for="firstname">
+                        First Name
+                    </label>
 
                     <input type="text"
                            id="firstname"
                            th:field="*{firstname}"
                            placeholder="Enter first name"
                            required>
+
                 </div>
 
+
                 <div class="form-group">
-                    <label for="lastname">Last Name</label>
+
+                    <label for="lastname">
+                        Last Name
+                    </label>
 
                     <input type="text"
                            id="lastname"
                            th:field="*{lastname}"
                            placeholder="Enter last name"
                            required>
+
                 </div>
+
 
             </div>
 
+
+
             <div class="form-row">
 
+
                 <div class="form-group">
-                    <label for="age">Age</label>
+
+                    <label for="age">
+                        Age
+                    </label>
 
                     <input type="number"
                            id="age"
@@ -84,53 +169,84 @@
                            min="1"
                            max="100"
                            required>
+
                 </div>
 
+
                 <div class="form-group">
-                    <label for="team">Team</label>
+
+                    <label for="team">
+                        Team
+                    </label>
 
                     <input type="text"
                            id="team"
                            th:field="*{team}"
                            placeholder="Enter team"
                            required>
+
                 </div>
 
+
             </div>
+
+
+
+            <!-- CONTACT INFORMATION -->
 
             <div class="section-title">
                 Contact Information
             </div>
 
+
             <div class="form-row">
 
+
                 <div class="form-group">
-                    <label for="phonenum">Phone Number</label>
+
+                    <label for="phonenum">
+                        Phone Number
+                    </label>
 
                     <input type="tel"
                            id="phonenum"
                            th:field="*{phonenum}"
                            placeholder="Enter phone number"
                            required>
+
                 </div>
 
+
                 <div class="form-group">
-                    <label for="email">Email</label>
+
+                    <label for="email">
+                        Email
+                    </label>
 
                     <input type="email"
                            id="email"
                            th:field="*{email}"
                            placeholder="Enter email"
                            required>
+
                 </div>
 
+
             </div>
+
+
+
+            <!-- SWIMMING INFORMATION -->
 
             <div class="section-title">
                 Swimming Information
             </div>
 
+
             <div class="form-row">
+
+
+                <!-- SPECIALIZATION -->
 
                 <div class="form-group">
 
@@ -138,22 +254,35 @@
                         Specialization
                     </label>
 
+
                     <select id="specialization"
                             th:field="*{specialization}"
                             required>
 
-                        <option value="">
+                        <option value=""
+                                disabled
+                                th:if="${swimmer.specialization == null or swimmer.specialization == ''}"
+                                selected>
+
                             Select specialization
+
                         </option>
+
 
                         <option th:each="spec : ${specialization}"
                                 th:value="${spec}"
                                 th:text="${spec}">
+
                         </option>
+
 
                     </select>
 
                 </div>
+
+
+
+                <!-- TYPE -->
 
                 <div class="form-group">
 
@@ -161,28 +290,51 @@
                         Swimmer Type
                     </label>
 
+
                     <select id="type"
                             th:field="*{type}"
                             required>
 
-                        <option value="">
+                        <option value=""
+                                disabled
+                                th:if="${swimmer.type == null or swimmer.type == ''}"
+                                selected>
+
                             Select type
+
                         </option>
+
 
                         <option th:each="t : ${type}"
                                 th:value="${t}"
                                 th:text="${t}">
+
                         </option>
+
 
                     </select>
 
                 </div>
 
+
             </div>
 
+
+
+            <!-- BUTTON -->
+
             <button type="submit">
-                Save Swimmer
+
+                <span th:if="${swimmer.id == 0}">
+                    Save Swimmer
+                </span>
+
+                <span th:if="${swimmer.id != 0}">
+                    Update Swimmer
+                </span>
+
             </button>
+
 
         </form>
 

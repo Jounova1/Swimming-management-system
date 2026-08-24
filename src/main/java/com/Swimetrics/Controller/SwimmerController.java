@@ -9,11 +9,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.Swimetrics.Service.SwimmerService;
 import com.Swimetrics.model.Swimmer;
 
 import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 @Controller
 public class SwimmerController {
@@ -43,8 +45,12 @@ public class SwimmerController {
     }
     
     @PostMapping("/process")
-    public String proccessform( @ModelAttribute("swimmer") Swimmer swimmer, Model model)
+    public String proccessform( @Valid @ModelAttribute("swimmer") Swimmer swimmer, Model model, 
+                                BindingResult result)
     {
+        if(result.hasErrors())
+            return "form";
+        
         swimmerservice.add(swimmer);
 
         return "form";
@@ -59,6 +65,7 @@ public class SwimmerController {
 
         return "Dashboard";
     }
+
     @GetMapping("/profile/{id}")
     public String profile(Model model, @PathVariable int id)
     {
@@ -68,5 +75,49 @@ public class SwimmerController {
 
         return "profile";
     }
+
+    @PostMapping("/delete/{id}")
+    public String delete(@PathVariable int id)
+    {
+        swimmerservice.delete(id);
+
+        return "redirect:/Swimmers";
+    }
+
+    @GetMapping("/update/{id}")
+    public String update(@PathVariable("id") int id,Model model )
+    {
+
+        Swimmer swimmer=swimmerservice.find(id);
+
+        model.addAttribute("swimmer", swimmer);
+        model.addAttribute("specialization", specialization);
+        model.addAttribute("type", type);
+
+        return "form";
+    }
     
+
+    @GetMapping("/Search")
+    public String SearchSwimmers(Model model, @RequestParam(value = "keyword", required = false) String keyword)
+    {
+        List<Swimmer> swimmers;
+
+        if(keyword == null || keyword.isEmpty())
+        {
+             swimmers=swimmerservice.findAll();
+        }
+
+        else
+        {
+           swimmers =swimmerservice.search(keyword);
+        }
+
+        model.addAttribute("swimmers", swimmers);
+     model.addAttribute("keyword", keyword);
+
+
+        return "Dashboard";
+    }
+
 }

@@ -14,53 +14,130 @@
 <body>
 
 <header class="site-nav">
+
     <div class="site-nav__inner">
+
         <a class="site-brand" href="/Swimmers">
-            <span class="site-brand__mark">S</span>
-            <span class="site-brand__text">
-                <strong>SWIMETRICS</strong>
-                <span>Swimming Performance</span>
+
+            <span class="site-brand__mark">
+                S
             </span>
+
+            <span class="site-brand__text">
+
+                <strong>
+                    SWIMETRICS
+                </strong>
+
+                <span>
+                    Swimming Performance
+                </span>
+
+            </span>
+
         </a>
 
+
         <nav class="site-nav__links" aria-label="Primary">
-            <a href="/Swimmers" class="site-nav__link active">Dashboard</a>
-            <a href="/form" class="site-nav__link">Add Swimmer</a>
-            <a href="/login" class="site-nav__link">Login</a>
+
+            <a href="/Swimmers"
+               class="site-nav__link active">
+
+                Dashboard
+
+            </a>
+
+            <a href="/form"
+               class="site-nav__link">
+
+                Add Swimmer
+
+            </a>
+
+            <a href="/login"
+               class="site-nav__link">
+
+                Login
+
+            </a>
+
         </nav>
+
     </div>
+
 </header>
+
+
 
 <main class="page">
 
     <div class="main-content">
 
-        <!-- Top -->
+
+        <!-- ================= TOP ================= -->
+
         <div class="top-bar">
 
             <div>
-                <h2>Swimmers Dashboard</h2>
-                <p>Manage and view your swimmers</p>
+
+                <h2>
+                    Swimmers Dashboard
+                </h2>
+
+                <p>
+                    Manage and view your swimmers
+                </p>
+
             </div>
 
-            <a href="/form" class="add-button">
-                + Add Swimmer
-            </a>
+
+            <!-- SEARCH -->
+
+            <form th:action="@{/Search}"
+                  method="get"
+                  class="search-form">
+
+                <input type="text"
+                       name="keyword"
+                       placeholder="Search by first name..."
+                       th:value="${keyword}">
+
+
+                <button type="submit">
+                    Search
+                </button>
+
+
+                <a th:if="${keyword != null and !keyword.isEmpty()}"
+                   th:href="@{/Search}"
+                   class="clear-search">
+
+                    Clear
+
+                </a>
+
+            </form>
 
         </div>
 
 
-        <!-- Statistics -->
+
+        <!-- ================= STATISTICS ================= -->
+
         <div class="stats-container">
 
             <div class="stat-card">
 
                 <div class="stat-info">
-                    <p>Total Swimmers</p>
+
+                    <p>
+                        Total Swimmers
+                    </p>
 
                     <h3 th:text="${#lists.size(swimmers)}">
                         0
                     </h3>
+
                 </div>
 
             </div>
@@ -68,115 +145,206 @@
         </div>
 
 
-        <!-- Swimmers Table -->
+
+        <!-- ================= SWIMMERS TABLE ================= -->
+
         <div class="table-card">
+
 
             <div class="table-header">
 
                 <div>
-                    <h3>All Swimmers</h3>
-                    <p>Registered swimmers in Swimetrics</p>
+
+                    <h3>
+                        All Swimmers
+                    </h3>
+
+                    <p>
+                        Registered swimmers in Swimetrics
+                    </p>
+
                 </div>
 
             </div>
+
 
 
             <div class="table-container">
 
                 <table>
 
+
+                    <!-- TABLE HEADER -->
+
                     <thead>
 
                     <tr>
-                        <th>Name</th>
-                        <th>Age</th>
-                        <th>Team</th>
-                        <th>Specialization</th>
-                        <th>Type</th>
-                        <th>Email</th>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Age
+                        </th>
+
+                        <th>
+                            Team
+                        </th>
+
+                        <th>
+                            Specialization
+                        </th>
+
+                        <th>
+                            Type
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
                     </tr>
 
                     </thead>
 
 
+
+                    <!-- TABLE BODY -->
+
                     <tbody>
 
+
                     <tr th:each="swimmer : ${swimmers}">
+
+
+                        <!-- NAME -->
 
                         <td>
 
                             <div class="swimmer-name">
 
+
                                 <div class="avatar"
                                      th:text="${swimmer.firstname.substring(0,1)}">
+
                                     A
+
                                 </div>
+
 
                                 <div>
 
                                     <a th:href="@{/profile/{id}(id=${swimmer.id})}"
                                        class="swimmer-link"
                                        th:text="${swimmer.firstname + ' ' + swimmer.lastname}">
+
                                         Ahmed Ali
+
                                     </a>
 
                                 </div>
+
 
                             </div>
 
                         </td>
 
 
+
+                        <!-- AGE -->
+
                         <td th:text="${swimmer.age}">
                             20
                         </td>
 
+
+
+                        <!-- TEAM -->
 
                         <td th:text="${swimmer.team}">
                             AAST
                         </td>
 
 
+
+                        <!-- SPECIALIZATION -->
+
                         <td>
 
                             <span class="badge"
                                   th:text="${swimmer.specialization}">
+
                                 BiFin
+
                             </span>
 
                         </td>
 
+
+
+                        <!-- TYPE -->
 
                         <td th:text="${swimmer.type}">
                             Competitive
                         </td>
 
 
+
+                        <!-- EMAIL -->
+
                         <td th:text="${swimmer.email}">
                             swimmer@email.com
                         </td>
 
+
                     </tr>
 
 
-                    <!-- Empty table -->
+
+                    <!-- EMPTY TABLE -->
+
                     <tr th:if="${#lists.isEmpty(swimmers)}">
 
-                        <td colspan="6" class="empty">
+                        <td colspan="6"
+                            class="empty">
 
-                            <h3>No swimmers yet</h3>
 
-                            <p>
-                                Add your first swimmer to start using Swimetrics.
+                            <h3>
+                                No swimmers found
+                            </h3>
+
+
+                            <p th:if="${keyword != null and !keyword.isEmpty()}">
+
+                                No swimmers match:
+
+                                <strong th:text="${keyword}">
+                                    search
+                                </strong>
+
                             </p>
 
-                            <a href="/form" class="empty-button">
+
+                            <p th:unless="${keyword != null and !keyword.isEmpty()}">
+
+                                Add your first swimmer to start using Swimetrics.
+
+                            </p>
+
+
+                            <a href="/form"
+                               class="empty-button">
+
                                 Add Swimmer
+
                             </a>
+
 
                         </td>
 
                     </tr>
+
 
                     </tbody>
 
@@ -185,6 +353,7 @@
             </div>
 
         </div>
+
 
     </div>
 

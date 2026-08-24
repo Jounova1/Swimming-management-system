@@ -170,6 +170,8 @@ body {
     gap: 15px;
 
     margin-top: 30px;
+
+    align-items: center;
 }
 
 .button {
@@ -200,12 +202,22 @@ body {
     color: #334155;
 }
 
+.delete-button {
+    background: #dc2626;
+
+    color: white;
+}
+
 .primary:hover {
     background: #0b3b64;
 }
 
 .secondary:hover {
     background: #cbd5e1;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
 }
 
 
@@ -227,9 +239,16 @@ body {
 
     .actions {
         flex-direction: column;
+        align-items: stretch;
     }
 
     .button {
         text-align: center;
+
+        width: 100%;
+    }
+
+    .actions form {
+        width: 100%;
     }
 }

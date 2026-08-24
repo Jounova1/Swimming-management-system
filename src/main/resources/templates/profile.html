@@ -15,8 +15,10 @@
 
 <header class="site-nav">
     <div class="site-nav__inner">
+
         <a class="site-brand" href="/Swimmers">
             <span class="site-brand__mark">S</span>
+
             <span class="site-brand__text">
                 <strong>SWIMETRICS</strong>
                 <span>Swimming Performance</span>
@@ -24,152 +26,271 @@
         </a>
 
         <nav class="site-nav__links" aria-label="Primary">
-            <a href="/Swimmers" class="site-nav__link">Dashboard</a>
-            <a href="/form" class="site-nav__link">Add Swimmer</a>
-            <a href="/login" class="site-nav__link">Login</a>
+            <a href="/Swimmers" class="site-nav__link">
+                Dashboard
+            </a>
+
+            <a href="/form" class="site-nav__link">
+                Add Swimmer
+            </a>
+
+            <a href="/login" class="site-nav__link">
+                Login
+            </a>
         </nav>
+
     </div>
 </header>
+
 
 <div class="page">
 
     <div class="profile-card">
 
-        <!-- Header -->
+
+        <!-- ================= PROFILE HEADER ================= -->
+
         <div class="profile-header">
 
             <div class="avatar">
-                <span th:text="${swimmer.firstname.substring(0,1)}">A</span>
+
+                <span th:text="${swimmer.firstname.substring(0,1)}">
+                    A
+                </span>
+
             </div>
 
             <div>
+
                 <h1>
-                    <span th:text="${swimmer.firstname}">Ahmed</span>
-                    <span th:text="${swimmer.lastname}">Ali</span>
+
+                    <span th:text="${swimmer.firstname}">
+                        Ahmed
+                    </span>
+
+                    <span th:text="${swimmer.lastname}">
+                        Ali
+                    </span>
+
                 </h1>
 
                 <p th:text="${swimmer.team}">
                     Swimming Team
                 </p>
+
             </div>
 
         </div>
 
 
-        <!-- Personal Information -->
+
+        <!-- ================= PERSONAL INFORMATION ================= -->
+
         <div class="section">
 
-            <h2>Personal Information</h2>
+            <h2>
+                Personal Information
+            </h2>
 
             <div class="info-grid">
 
+
                 <div class="info-item">
-                    <span class="label">First Name</span>
+
+                    <span class="label">
+                        First Name
+                    </span>
+
                     <span class="value"
                           th:text="${swimmer.firstname}">
                         Ahmed
                     </span>
+
                 </div>
 
+
                 <div class="info-item">
-                    <span class="label">Last Name</span>
+
+                    <span class="label">
+                        Last Name
+                    </span>
+
                     <span class="value"
                           th:text="${swimmer.lastname}">
                         Ali
                     </span>
+
                 </div>
 
+
                 <div class="info-item">
-                    <span class="label">Age</span>
+
+                    <span class="label">
+                        Age
+                    </span>
+
                     <span class="value"
                           th:text="${swimmer.age}">
                         20
                     </span>
+
                 </div>
 
+
                 <div class="info-item">
-                    <span class="label">Team</span>
+
+                    <span class="label">
+                        Team
+                    </span>
+
                     <span class="value"
                           th:text="${swimmer.team}">
                         AAST
                     </span>
+
                 </div>
+
 
             </div>
 
         </div>
 
 
-        <!-- Contact Information -->
+
+        <!-- ================= CONTACT INFORMATION ================= -->
+
         <div class="section">
 
-            <h2>Contact Information</h2>
+            <h2>
+                Contact Information
+            </h2>
 
             <div class="info-grid">
 
+
                 <div class="info-item">
-                    <span class="label">Phone Number</span>
+
+                    <span class="label">
+                        Phone Number
+                    </span>
+
                     <span class="value"
                           th:text="${swimmer.phonenum}">
                         01000000000
                     </span>
+
                 </div>
 
+
                 <div class="info-item">
-                    <span class="label">Email</span>
+
+                    <span class="label">
+                        Email
+                    </span>
+
                     <span class="value"
                           th:text="${swimmer.email}">
                         swimmer@email.com
                     </span>
+
                 </div>
+
 
             </div>
 
         </div>
 
 
-        <!-- Swimming Information -->
+
+        <!-- ================= SWIMMING INFORMATION ================= -->
+
         <div class="section">
 
-            <h2>Swimming Information</h2>
+            <h2>
+                Swimming Information
+            </h2>
 
             <div class="info-grid">
 
+
                 <div class="info-item">
-                    <span class="label">Specialization</span>
+
+                    <span class="label">
+                        Specialization
+                    </span>
 
                     <span class="badge"
                           th:text="${swimmer.specialization}">
                         BiFin
                     </span>
+
                 </div>
 
+
                 <div class="info-item">
-                    <span class="label">Swimmer Type</span>
+
+                    <span class="label">
+                        Swimmer Type
+                    </span>
 
                     <span class="badge"
                           th:text="${swimmer.type}">
                         Competitive
                     </span>
+
                 </div>
+
 
             </div>
 
         </div>
 
 
-        <!-- Actions -->
+
+        <!-- ================= ACTIONS ================= -->
+
         <div class="actions">
 
-            <a href="/form" class="button secondary">
-                Add New Swimmer
+
+            <!-- UPDATE -->
+
+            <a th:href="@{/update/{id}(id=${swimmer.id})}"
+               class="button primary">
+
+                Update Swimmer
+
             </a>
 
-            <button class="button primary">
+
+
+            <!-- ANALYZE -->
+
+            <button type="button"
+                    class="button primary">
+
                 Analyze Swimmer
+
             </button>
 
+
+
+            <!-- DELETE -->
+
+            <form th:action="@{/delete/{id}(id=${swimmer.id})}"
+                  method="post">
+
+                <button type="submit"
+                        class="button delete-button">
+
+                    Delete Swimmer
+
+                </button>
+
+            </form>
+
+
         </div>
+
 
     </div>
 

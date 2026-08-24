@@ -41,4 +41,9 @@ public class SwimmerService
     {
         return swimmerrepo.save(swimmer);
     }
+
+    public List <Swimmer> search (String Keyword )
+    {
+        return swimmerrepo.findByFirstnameContainingIgnoreCase(Keyword);
+    }
 }

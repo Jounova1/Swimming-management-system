@@ -45,13 +45,25 @@
             <p>Enter your password to access Swimetrics</p>
         </div>
 
-        <form action="/login" method="post">
+        <form th:action="@{/authenticateTheUser}" method="post">
 
             <div class="form-group">
 
                 <label for="password">
                     Password
                 </label>
+
+
+                <label for="username">
+                    Username
+                </label>
+
+                  <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required>
 
                 <input
                         type="password"
