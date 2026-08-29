@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Swimetrics - Race History</title>
+
+    <link rel="stylesheet"
+          th:href="@{/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/Historystyle.css}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="site-nav">
+
+    <div class="site-nav__inner">
+
+
+        <a class="site-brand"
+           href="/Swimmers">
+
+            <span class="site-brand__mark">
+                S
+            </span>
+
+            <span class="site-brand__text">
+
+                <strong>
+                    SWIMETRICS
+                </strong>
+
+                <span>
+                    Swimming Performance
+                </span>
+
+            </span>
+
+        </a>
+
+
+        <nav class="site-nav__links"
+             aria-label="Primary">
+
+            <a href="/Swimmers"
+               class="site-nav__link">
+
+                Dashboard
+
+            </a>
+
+
+            <a href="/form"
+               class="site-nav__link">
+
+                Add Swimmer
+
+            </a>
+
+
+            <a href="/login"
+               class="site-nav__link">
+
+                Login
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= PAGE ================= -->
+
+<main class="history-page">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="history-header">
+
+
+        <div>
+
+            <p class="eyebrow">
+                PERFORMANCE
+            </p>
+
+            <h1>
+                Race History
+            </h1>
+
+            <p class="subtitle">
+                View all recorded races and performance analysis.
+            </p>
+
+        </div>
+
+
+        <a href="/Swimmers"
+           class="back-button">
+
+            ← Dashboard
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- ================= RACE CARD ================= -->
+
+    <div class="race-card">
+
+
+        <div class="race-card-header">
+
+            <div>
+
+                <h2>
+                    Race Records
+                </h2>
+
+                <p>
+                    Recorded swimming performances
+                </p>
+
+            </div>
+
+
+            <span class="race-count"
+                  th:text="${#lists.size(races) + ' Races'}">
+
+                0 Races
+
+            </span>
+
+        </div>
+
+
+
+        <!-- ================= TABLE ================= -->
+
+        <div class="table-container">
+
+            <table>
+
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        Distance
+                    </th>
+
+                    <th>
+                        Time
+                    </th>
+
+                    <th>
+                        Date
+                    </th>
+
+                    <th>
+                        Analysis
+                    </th>
+
+                    <th>
+                        Video
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+                </thead>
+
+
+
+                <tbody>
+
+
+                <!-- ================= RACES ================= -->
+
+                <tr th:each="race : ${races}">
+
+
+                    <!-- DISTANCE -->
+
+                    <td>
+
+                        <span class="event-name"
+                              th:text="${race.distance}">
+
+                            400m
+
+                        </span>
+
+                    </td>
+
+
+
+                    <!-- TIME -->
+
+                    <td>
+
+                        <span class="race-time"
+                              th:text="${race.time}">
+
+                            228.0
+
+                        </span>
+
+                        <span class="unit">
+                            seconds
+                        </span>
+
+                    </td>
+
+
+
+                    <!-- DATE -->
+
+                    <td>
+
+                        <span th:text="${race.date}">
+
+                            2026-08-24
+
+                        </span>
+
+                    </td>
+
+
+
+                    <!-- ANALYSIS -->
+
+                    <td>
+
+                        <a th:href="@{/Analysis/{id}(id=${race.id})}"
+                           class="analysis-button">
+
+                            View Analysis
+
+                        </a>
+
+                    </td>
+
+
+
+                    <!-- VIDEO -->
+
+                    <td>
+
+                        <a th:if="${race.valuePath != null and !race.valuePath.isEmpty()}"
+                           th:href="${race.valuePath}"
+                           target="_blank"
+                           class="video-button">
+
+                            View Video
+
+                        </a>
+
+                        <span th:unless="${race.valuePath != null and !race.valuePath.isEmpty()}"
+                              class="no-video">
+
+                            No Video
+
+                        </span>
+
+                    </td>
+
+
+
+                    <!-- DELETE -->
+
+                    <td>
+
+                        <form th:action="@{/History/deleteRace/{id}(id=${race.id})}"
+                              method="post">
+
+                            <button type="submit"
+                                    class="delete-button">
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+
+                </tr>
+
+
+
+                <!-- ================= EMPTY ================= -->
+
+                <tr th:if="${#lists.isEmpty(races)}">
+
+                    <td colspan="6"
+                        class="empty-state">
+
+
+                        <div class="empty-icon">
+                            🏊
+                        </div>
+
+
+                        <h3>
+                            No races yet
+                        </h3>
+
+
+                        <p>
+                            This swimmer doesn't have any recorded races.
+                        </p>
+
+
+                        <a href="#"
+                           class="add-race-button">
+
+                            Add First Race
+
+                        </a>
+
+
+                    </td>
+
+                </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

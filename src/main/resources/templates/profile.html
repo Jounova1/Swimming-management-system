@@ -14,32 +14,49 @@
 <body>
 
 <header class="site-nav">
+
     <div class="site-nav__inner">
 
         <a class="site-brand" href="/Swimmers">
-            <span class="site-brand__mark">S</span>
+
+            <span class="site-brand__mark">
+                S
+            </span>
 
             <span class="site-brand__text">
                 <strong>SWIMETRICS</strong>
                 <span>Swimming Performance</span>
             </span>
+
         </a>
 
         <nav class="site-nav__links" aria-label="Primary">
-            <a href="/Swimmers" class="site-nav__link">
+
+            <a href="/Swimmers"
+               class="site-nav__link">
+
                 Dashboard
+
             </a>
 
-            <a href="/form" class="site-nav__link">
+            <a href="/form"
+               class="site-nav__link">
+
                 Add Swimmer
+
             </a>
 
-            <a href="/login" class="site-nav__link">
+            <a href="/login"
+               class="site-nav__link">
+
                 Login
+
             </a>
+
         </nav>
 
     </div>
+
 </header>
 
 
@@ -93,7 +110,6 @@
             </h2>
 
             <div class="info-grid">
-
 
                 <div class="info-item">
 
@@ -150,7 +166,6 @@
 
                 </div>
 
-
             </div>
 
         </div>
@@ -166,7 +181,6 @@
             </h2>
 
             <div class="info-grid">
-
 
                 <div class="info-item">
 
@@ -195,7 +209,6 @@
 
                 </div>
 
-
             </div>
 
         </div>
@@ -211,7 +224,6 @@
             </h2>
 
             <div class="info-grid">
-
 
                 <div class="info-item">
 
@@ -240,7 +252,6 @@
 
                 </div>
 
-
             </div>
 
         </div>
@@ -258,6 +269,17 @@
                class="button primary">
 
                 Update Swimmer
+
+            </a>
+
+
+
+            <!-- RACE HISTORY -->
+
+            <a th:href="@{/History/{id}(id=${swimmer.id})}"
+               class="button primary">
+
+                Race History
 
             </a>
 

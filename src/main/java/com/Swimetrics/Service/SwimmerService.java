@@ -44,6 +44,6 @@ public class SwimmerService
 
     public List <Swimmer> search (String Keyword )
     {
-        return swimmerrepo.findByFirstnameContainingIgnoreCase(Keyword);
+        return swimmerrepo.findByFirstnameContainingIgnoreCaseOrTeamContainingIgnoreCaseOrSpecializationContainingIgnoreCase(Keyword, Keyword, Keyword);
     }
 }

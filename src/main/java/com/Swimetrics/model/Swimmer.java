@@ -17,10 +17,10 @@ public class Swimmer {
     private int id;
 
     @NotNull(message = "First name cannot be null")
-    private String Firstname;
+    private String firstname;
 
     @NotNull(message = "Last name cannot be null")
-    private String Lastname;
+    private String lastname;
 
     @NotNull(message = "Team name cannot be null")
     private String team;
@@ -42,8 +42,8 @@ public class Swimmer {
     }
 
     public Swimmer( String firstname, String lastname, String team, String phonenum, String email, String specialization, String type, int age) {
-        this.Firstname = firstname;
-        this.Lastname = lastname;
+        this.firstname = firstname;
+        this.lastname = lastname;
         this.team = team;
         this.phonenum = phonenum;
         this.email = email;
@@ -54,19 +54,19 @@ public class Swimmer {
     }
     
     public String getFirstname() {
-        return Firstname;
+        return firstname;
     }
 
     public void setFirstname(String firstname) {
-        this.Firstname = firstname;
+        this.firstname = firstname;
     }
 
     public String getLastname() {
-        return Lastname;
+        return lastname;
     }
 
     public void setLastname(String lastname) {
-        this.Lastname = lastname;
+        this.lastname = lastname;
     }
 
     public String getTeam() {

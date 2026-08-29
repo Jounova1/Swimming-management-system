@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #172033;
+}
+
+
+/* ================= PAGE ================= */
+
+.history-page {
+    width: 90%;
+    max-width: 1250px;
+    margin: 50px auto;
+}
+
+
+/* ================= HEADER ================= */
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #64748b;
+}
+
+.history-header h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* ================= BACK BUTTON ================= */
+
+.back-button {
+    text-decoration: none;
+    padding: 11px 18px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: white;
+    color: #172033;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back-button:hover {
+    background: #f1f5f9;
+}
+
+
+/* ================= CARD ================= */
+
+.race-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+/* ================= CARD HEADER ================= */
+
+.race-card-header {
+    padding: 25px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.race-card-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.race-card-header p {
+    margin: 7px 0 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.race-count {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ================= TABLE ================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th {
+    padding: 16px 22px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+td {
+    padding: 20px 22px;
+    border-top: 1px solid #edf1f5;
+    font-size: 14px;
+    color: #334155;
+}
+
+tbody tr:hover {
+    background: #fafbfc;
+}
+
+
+/* ================= RACE DATA ================= */
+
+.event-name {
+    font-weight: 700;
+    color: #172033;
+}
+
+.race-time {
+    font-weight: 700;
+    font-size: 15px;
+    color: #172033;
+}
+
+
+/* ================= ANALYSIS ================= */
+
+.analysis-button {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 7px;
+    background: #172033;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.analysis-button:hover {
+    background: #26334d;
+}
+
+
+/* ================= DELETE ================= */
+
+.delete-button {
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= EMPTY ================= */
+
+.empty-state {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.empty-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.empty-state p {
+    margin: 10px 0 25px;
+    color: #64748b;
+}
+
+.add-race-button {
+    display: inline-block;
+    padding: 10px 17px;
+    border-radius: 8px;
+    background: #172033;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+
+    .history-page {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .history-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .history-header h1 {
+        font-size: 28px;
+    }
+
+    .race-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    th,
+    td {
+        padding: 14px 15px;
+        white-space: nowrap;
+    }
+
+}

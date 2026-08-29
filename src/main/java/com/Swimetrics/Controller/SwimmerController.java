@@ -103,7 +103,7 @@ public class SwimmerController {
     {
         List<Swimmer> swimmers;
 
-        if(keyword == null || keyword.isEmpty())
+        if(keyword == null || keyword.isBlank())
         {
              swimmers=swimmerservice.findAll();
         }

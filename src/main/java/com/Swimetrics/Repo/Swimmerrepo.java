@@ -8,5 +8,5 @@ import com.Swimetrics.model.Swimmer;
 
 public interface Swimmerrepo extends JpaRepository<Swimmer, Integer> {
     
-    public List <Swimmer> findByFirstnameContainingIgnoreCase(String keyword);
+    public List <Swimmer> findByFirstnameContainingIgnoreCaseOrTeamContainingIgnoreCaseOrSpecializationContainingIgnoreCase(String firstname, String team, String specialization);
 }
