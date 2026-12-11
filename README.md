@@ -1,4 +1,4 @@
-# Swimetrics
+# Swimming management system
 
 A web platform for tracking and analysing swimmers' race performance. Coaches can register swimmers, browse and search them on a dashboard, and keep a race history (distance, time, date) for each swimmer.
 
